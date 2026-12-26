@@ -1,0 +1,13 @@
+{
+  "domain": "spellbook",
+  "name": "Spellbook",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/HomeAssDonkey/ha-spellbook",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/HomeAssDonkey/ha-spellbook/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

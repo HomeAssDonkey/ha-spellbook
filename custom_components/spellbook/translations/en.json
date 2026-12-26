@@ -1,0 +1,72 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Spellbook",
+        "description": "Set up Spellbook? You add the spells afterwards."
+      }
+    }
+  },
+  "config_subentries": {
+    "spell": {
+      "entry_type": "Spell",
+      "initiate_flow": {
+        "user": "Add spell",
+        "reconfigure": "Change spell"
+      },
+      "step": {
+        "user": {
+          "title": "Add spell",
+          "description": "Choose what happens when a spell is cast.",
+          "data": {
+            "spells": "Spells",
+            "wands": "Wands",
+            "actions": "Actions",
+            "name": "Name"
+          },
+          "data_description": {
+            "spells": "Any of these spells runs the actions.",
+            "wands": "Leave empty for any wand.",
+            "name": "The name in the list. Leave empty to use the spells."
+          }
+        },
+        "reconfigure": {
+          "title": "Change spell",
+          "description": "Choose what happens when a spell is cast.",
+          "data": {
+            "spells": "Spells",
+            "wands": "Wands",
+            "actions": "Actions",
+            "name": "Name"
+          },
+          "data_description": {
+            "spells": "Any of these spells runs the actions.",
+            "wands": "Leave empty for any wand.",
+            "name": "The name in the list. Leave empty to use the spells."
+          }
+        }
+      },
+      "error": {
+        "no_spells": "Choose at least one spell.",
+        "no_actions": "Add at least one action.",
+        "bad_actions": "These actions don't work: {error}"
+      },
+      "abort": {
+        "reconfigure_successful": "The spell was changed."
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "quiet": {
+        "name": "Quiet mode"
+      }
+    }
+  },
+  "issues": {
+    "broken_actions": {
+      "title": "{title} doesn't work",
+      "description": "Home Assistant can't use the actions for **{title}**, so its spells do nothing: {error}\n\nOpen Spellbook under Settings > Devices & services, change this entry and save it."
+    }
+  }
+}

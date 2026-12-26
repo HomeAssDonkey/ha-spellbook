@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "switch": {
+      "quiet": {
+        "default": "mdi:auto-fix",
+        "state": {
+          "on": "mdi:sleep"
+        }
+      }
+    }
+  }
+}
