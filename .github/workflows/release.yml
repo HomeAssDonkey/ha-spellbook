@@ -1,0 +1,30 @@
+# HACS shows the notes of a GitHub release. When main has a version without a
+# release, this makes one from that version's part of CHANGELOG.md.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - custom_components/spellbook/manifest.json
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          version=$(jq -r .version custom_components/spellbook/manifest.json)
+          if gh release view "$version" > /dev/null 2>&1; then
+            echo "$version is already released"
+            exit 0
+          fi
+          awk -v v="## $version" '$0 == v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+          test -s notes.md || { echo "::error::CHANGELOG.md has no part for $version"; exit 1; }
+          gh release create "$version" --target "$GITHUB_SHA" --title "$version" --notes-file notes.md
